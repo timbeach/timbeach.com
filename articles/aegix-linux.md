@@ -10,6 +10,12 @@ The name did not survive, and I am glad. A tank is a weapon. What I was actually
 
 Nine years later, Aegix has an ISO you can download and install. It's hard to describe how unreasonably excited I am about this.
 
+## Not a solo project
+
+Before I tell you what Aegix is, I need to correct the impression the first-person singular gives. Since 2023, Aegix has been a collaboration with [Mason Borchard](https://masonborchard.com), and I want to say this as plainly as I can: without Mason, Aegix would not exist. Not "would be smaller," not "would have shipped later." Would not exist.
+
+Mason is a core contributor to the project, and the ISO you can download today carries years of their work alongside mine. When I write "I" in the rest of this article, a great deal of it is really "we."
+
 ## What it actually is
 
 Aegix is an Artix Linux base with a suckless graphical environment on top:
@@ -64,7 +70,7 @@ None of these were exotic. All of them survived because the machine that builds 
 
 ## What I want from you
 
-Install it on hardware I do not own and tell me what broke. That is the single most useful contribution to this project, and it needs nothing but a spare machine and a USB stick. There is an audit tool in the repo that will do the comparison and report in one pass; send me the output.
+Install it on hardware Mason and I do not own and tell us what broke. That is the single most useful contribution to this project, and it needs nothing but a spare machine and a USB stick. There is an audit tool in the repo that will do the comparison and report in one pass; send us the output.
 
 The other thing I would genuinely love is help with the documentation. The site at aegixlinux.org is a git repository, and the docs are plain markdown in it. If you install Aegix and something in the guide is wrong, unclear, or missing the step that actually tripped you up, that correction is worth more than any feature request, because you can see the gap and I cannot. Open a pull request. Fix a sentence. Add the page you wished existed while you were stuck.
 

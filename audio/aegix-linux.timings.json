@@ -1,6 +1,6 @@
 {
   "voice": "bm_lewis",
-  "duration": 507.115,
+  "duration": 544.064,
   "paragraphs": [
     {
       "idx": 0,
@@ -29,223 +29,241 @@
     {
       "idx": 4,
       "start": 65.472,
-      "end": 66.79466666666667,
-      "text": "What it actually is"
+      "end": 67.136,
+      "text": "Not a solo project"
     },
     {
       "idx": 5,
-      "start": 66.79466666666667,
-      "end": 71.97866666666667,
-      "text": "Aegix is an Artix Linux base with a suckless graphical environment on top:"
+      "start": 67.136,
+      "end": 88.27733333333333,
+      "text": "Before I tell you what Aegix is, I need to correct the impression the first-person singular gives. Since 2023, Aegix has been a collaboration with Mason Borchard, and I want to say this as plainly as I can: without Mason, Aegix would not exist. Not \"would be smaller,\" not \"would have shipped later.\" Would not exist."
     },
     {
       "idx": 6,
-      "start": 71.97866666666667,
-      "end": 79.63733333333333,
-      "text": "dwm, st, dmenu, and dwmblocks, compiled from source during the install, patched for Aegix"
+      "start": 88.27733333333333,
+      "end": 101.46133333333333,
+      "text": "Mason is a core contributor to the project, and the ISO you can download today carries years of their work alongside mine. When I write \"I\" in the rest of this article, a great deal of it is really \"we.\""
     },
     {
       "idx": 7,
-      "start": 79.63733333333333,
-      "end": 82.53866666666667,
-      "text": "runit as the init system, not systemd"
+      "start": 101.46133333333333,
+      "end": 102.784,
+      "text": "What it actually is"
     },
     {
       "idx": 8,
-      "start": 82.53866666666667,
-      "end": 88.55466666666666,
-      "text": "btrfs root with subvolumes, so snapshots and rollback are available from day one"
+      "start": 102.784,
+      "end": 107.968,
+      "text": "Aegix is an Artix Linux base with a suckless graphical environment on top:"
     },
     {
       "idx": 9,
-      "start": 88.55466666666666,
-      "end": 91.17866666666667,
-      "text": "LUKS full-disk encryption, mandatory"
+      "start": 107.968,
+      "end": 115.62666666666667,
+      "text": "dwm, st, dmenu, and dwmblocks, compiled from source during the install, patched for Aegix"
     },
     {
       "idx": 10,
-      "start": 91.17866666666667,
-      "end": 96.61866666666667,
-      "text": "pipewire and wireplumber for audio, vim-style keys everywhere your fingers land"
+      "start": 115.62666666666667,
+      "end": 118.528,
+      "text": "runit as the init system, not systemd"
     },
     {
       "idx": 11,
-      "start": 96.61866666666667,
-      "end": 116.77866666666667,
-      "text": "That fourth item deserves a sentence of its own. The installer does not ask whether you want encryption. There is no checkbox, no \"skip for now.\" You provide a passphrase or you do not install. If that sounds unreasonable, this is not your distribution, and that is fine. A shield with an optional mode is a decoration."
+      "start": 118.528,
+      "end": 124.544,
+      "text": "btrfs root with subvolumes, so snapshots and rollback are available from day one"
     },
     {
       "idx": 12,
-      "start": 116.77866666666667,
-      "end": 118.144,
-      "text": "Why I keep doing this"
+      "start": 124.544,
+      "end": 127.168,
+      "text": "LUKS full-disk encryption, mandatory"
     },
     {
       "idx": 13,
-      "start": 118.144,
-      "end": 122.66666666666667,
-      "text": "The honest answer is that I like living in a computer I understand."
+      "start": 127.168,
+      "end": 132.608,
+      "text": "pipewire and wireplumber for audio, vim-style keys everywhere your fingers land"
     },
     {
       "idx": 14,
-      "start": 122.66666666666667,
-      "end": 148.39466666666667,
-      "text": "A suckless desktop is small enough to read. dwm is a couple thousand lines of C. When I want the status bar to behave differently, I edit a config header and recompile, and it takes less time than finding the setting would have taken in a desktop environment. Nothing phones home. Nothing updates itself into a shape I did not ask for. When something breaks, the cause is findable, because there is not that much of it."
+      "start": 132.608,
+      "end": 152.768,
+      "text": "That fourth item deserves a sentence of its own. The installer does not ask whether you want encryption. There is no checkbox, no \"skip for now.\" You provide a passphrase or you do not install. If that sounds unreasonable, this is not your distribution, and that is fine. A shield with an optional mode is a decoration."
     },
     {
       "idx": 15,
-      "start": 148.39466666666667,
-      "end": 162.816,
-      "text": "The other reason is that this stuff is evergreen. The X11 and suckless tools I set up years ago still work the same way today. Time spent learning them compounds instead of evaporating with the next major version."
+      "start": 152.768,
+      "end": 154.13333333333333,
+      "text": "Why I keep doing this"
     },
     {
       "idx": 16,
-      "start": 162.816,
-      "end": 164.90666666666667,
-      "text": "What shipping an ISO changes"
+      "start": 154.13333333333333,
+      "end": 158.656,
+      "text": "The honest answer is that I like living in a computer I understand."
     },
     {
       "idx": 17,
-      "start": 164.90666666666667,
-      "end": 183.46666666666667,
-      "text": "For most of its life, Aegix was an install script. You booted somebody else's ISO, connected to the network, ran curl -LO aegixlinux.org/install.sh, and hoped. That works, and I used it happily for years, but it is not a distribution. It is instructions."
+      "start": 158.656,
+      "end": 184.384,
+      "text": "A suckless desktop is small enough to read. dwm is a couple thousand lines of C. When I want the status bar to behave differently, I edit a config header and recompile, and it takes less time than finding the setting would have taken in a desktop environment. Nothing phones home. Nothing updates itself into a shape I did not ask for. When something breaks, the cause is findable, because there is not that much of it."
     },
     {
       "idx": 18,
-      "start": 183.46666666666667,
-      "end": 206.72,
-      "text": "An ISO is different in a way that is easy to underestimate. It is a claim. It says: this specific set of bytes produces this specific working system, and I will stand behind that. You can hand it to someone. You can dd it to a stick and walk it to a laptop that has never seen the internet. It either boots or it does not, and if it does not, that is my problem and not yours."
+      "start": 184.384,
+      "end": 198.80533333333332,
+      "text": "The other reason is that this stuff is evergreen. The X11 and suckless tools I set up years ago still work the same way today. Time spent learning them compounds instead of evaporating with the next major version."
     },
     {
       "idx": 19,
-      "start": 206.72,
-      "end": 222.976,
-      "text": "Every Aegix install now writes a file at /etc/aegix-release recording the exact ISO version and the commit of the profile that built it. If you file a bug, that file tells me precisely what you are running. No archaeology."
+      "start": 198.80533333333332,
+      "end": 200.896,
+      "text": "What shipping an ISO changes"
     },
     {
       "idx": 20,
-      "start": 222.976,
-      "end": 224.87466666666666,
-      "text": "The part that surprises people"
+      "start": 200.896,
+      "end": 219.456,
+      "text": "For most of its life, Aegix was an install script. You booted somebody else's ISO, connected to the network, ran curl -LO aegixlinux.org/install.sh, and hoped. That works, and I used it happily for years, but it is not a distribution. It is instructions."
     },
     {
       "idx": 21,
-      "start": 224.87466666666666,
-      "end": 232.512,
-      "text": "Here is the thing I find genuinely interesting about how this ISO gets made, and it is not how most distributions work."
+      "start": 219.456,
+      "end": 242.70933333333332,
+      "text": "An ISO is different in a way that is easy to underestimate. It is a claim. It says: this specific set of bytes produces this specific working system, and I will stand behind that. You can hand it to someone. You can dd it to a stick and walk it to a laptop that has never seen the internet. It either boots or it does not, and if it does not, that is my problem and not yours."
     },
     {
       "idx": 22,
-      "start": 232.512,
-      "end": 249.472,
-      "text": "Most distros are assembled. Someone writes a package list and a directory of default config files, builds an image, and hopes the result feels coherent. The defaults are guesses about a hypothetical user, and they rot, because nobody actually lives in them."
+      "start": 242.70933333333332,
+      "end": 258.9653333333333,
+      "text": "Every Aegix install now writes a file at /etc/aegix-release recording the exact ISO version and the commit of the profile that built it. If you file a bug, that file tells me precisely what you are running. No archaeology."
     },
     {
       "idx": 23,
-      "start": 249.472,
-      "end": 272.576,
-      "text": "Aegix is captured instead. There is a real machine, the laptop I work on every day, and a pipeline that reads it and turns it into the ISO. When I improve my setup, the distribution inherits the improvement on the next sync. When I delete a script I stopped using, it leaves the ISO too. The desktop you install is the desktop I use, minus me."
+      "start": 258.9653333333333,
+      "end": 260.864,
+      "text": "The part that surprises people"
     },
     {
       "idx": 24,
-      "start": 272.576,
-      "end": 305.4506666666667,
-      "text": "That \"minus me\" is the hard part, and it is where most of the engineering went. Capturing a personal machine means capturing a lot of things that must never ship: usernames, hostnames, work infrastructure, private bookmarks. So every file gets a recorded decision, ship or never or hand-curated, and every sync runs a gate over the whole result that refuses to build if anything personal survives. There is no override flag. If the gate fires, the fix is to sanitize the file, exclude it, or teach the gate a new rule."
+      "start": 260.864,
+      "end": 268.5013333333333,
+      "text": "Here is the thing I find genuinely interesting about how this ISO gets made, and it is not how most distributions work."
     },
     {
       "idx": 25,
-      "start": 305.4506666666667,
-      "end": 320.98133333333334,
-      "text": "The gate earns its keep. Building this, it caught a compiled binary with my home directory baked into it. It caught a config file naming my monitors. That class of thing ships in hobby distributions all the time, usually without anyone noticing."
+      "start": 268.5013333333333,
+      "end": 285.46133333333336,
+      "text": "Most distros are assembled. Someone writes a package list and a directory of default config files, builds an image, and hopes the result feels coherent. The defaults are guesses about a hypothetical user, and they rot, because nobody actually lives in them."
     },
     {
       "idx": 26,
-      "start": 320.98133333333334,
-      "end": 322.28266666666667,
-      "text": "What actually broke"
+      "start": 285.46133333333336,
+      "end": 308.56533333333334,
+      "text": "Aegix is captured instead. There is a real machine, the laptop I work on every day, and a pipeline that reads it and turns it into the ISO. When I improve my setup, the distribution inherits the improvement on the next sync. When I delete a script I stopped using, it leaves the ISO too. The desktop you install is the desktop I use, minus me."
     },
     {
       "idx": 27,
-      "start": 322.28266666666667,
-      "end": 330.4533333333333,
-      "text": "The unglamorous truth of the last few weeks is that the bugs that mattered were invisible on my machine and obvious on someone else's."
+      "start": 308.56533333333334,
+      "end": 341.44,
+      "text": "That \"minus me\" is the hard part, and it is where most of the engineering went. Capturing a personal machine means capturing a lot of things that must never ship: usernames, hostnames, work infrastructure, private bookmarks. So every file gets a recorded decision, ship or never or hand-curated, and every sync runs a gate over the whole result that refuses to build if anything personal survives. There is no override flag. If the gate fires, the fix is to sanitize the file, exclude it, or teach the gate a new rule."
     },
     {
       "idx": 28,
-      "start": 330.4533333333333,
-      "end": 368.832,
-      "text": "The application launcher did not open. Not once, on any fresh install. It looked like a missing file, then a stale binary, then a broken keybinding. It was none of those. The setup was assigning a locale for 24-hour clocks and never actually generating it, because the check that was supposed to generate it matched a commented-out line in the config and concluded the work was done. Every program on the system tolerated the missing locale except one, which called setlocale() strictly, failed, and exited instantly. On my machine the locale had been generated years ago, so it worked perfectly, forever."
+      "start": 341.44,
+      "end": 356.97066666666666,
+      "text": "The gate earns its keep. Building this, it caught a compiled binary with my home directory baked into it. It caught a config file naming my monitors. That class of thing ships in hobby distributions all the time, usually without anyone noticing."
     },
     {
       "idx": 29,
-      "start": 368.832,
-      "end": 382.784,
-      "text": "Fresh users were also being created without membership in the video group, so changing screen brightness silently required root. My account had that group from an install long enough ago that I had forgotten it happened."
+      "start": 356.97066666666666,
+      "end": 358.272,
+      "text": "What actually broke"
     },
     {
       "idx": 30,
-      "start": 382.784,
-      "end": 397.76,
-      "text": "And an rsync pattern intended to skip one README at the top of the profile was matching at every depth, quietly dropping eight README files out of every ISO ever built, including the documentation for the file manager's plugins."
+      "start": 358.272,
+      "end": 366.44266666666664,
+      "text": "The unglamorous truth of the last few weeks is that the bugs that mattered were invisible on my machine and obvious on someone else's."
     },
     {
       "idx": 31,
-      "start": 397.76,
-      "end": 416.0,
-      "text": "None of these were exotic. All of them survived because the machine that builds the distribution is the one place they cannot be seen. That is the argument for shipping an ISO in the first place, and for the audit tool that now compares any installed Aegix against what the image intended to deliver."
+      "start": 366.44266666666664,
+      "end": 404.8213333333333,
+      "text": "The application launcher did not open. Not once, on any fresh install. It looked like a missing file, then a stale binary, then a broken keybinding. It was none of those. The setup was assigning a locale for 24-hour clocks and never actually generating it, because the check that was supposed to generate it matched a commented-out line in the config and concluded the work was done. Every program on the system tolerated the missing locale except one, which called setlocale() strictly, failed, and exited instantly. On my machine the locale had been generated years ago, so it worked perfectly, forever."
     },
     {
       "idx": 32,
-      "start": 416.0,
-      "end": 417.17333333333335,
-      "text": "What I want from you"
+      "start": 404.8213333333333,
+      "end": 418.7733333333333,
+      "text": "Fresh users were also being created without membership in the video group, so changing screen brightness silently required root. My account had that group from an install long enough ago that I had forgotten it happened."
     },
     {
       "idx": 33,
-      "start": 417.17333333333335,
-      "end": 434.83733333333333,
-      "text": "Install it on hardware I do not own and tell me what broke. That is the single most useful contribution to this project, and it needs nothing but a spare machine and a USB stick. There is an audit tool in the repo that will do the comparison and report in one pass; send me the output."
+      "start": 418.7733333333333,
+      "end": 433.7493333333333,
+      "text": "And an rsync pattern intended to skip one README at the top of the profile was matching at every depth, quietly dropping eight README files out of every ISO ever built, including the documentation for the file manager's plugins."
     },
     {
       "idx": 34,
-      "start": 434.83733333333333,
-      "end": 461.90933333333334,
-      "text": "The other thing I would genuinely love is help with the documentation. The site at aegixlinux.org is a git repository, and the docs are plain markdown in it. If you install Aegix and something in the guide is wrong, unclear, or missing the step that actually tripped you up, that correction is worth more than any feature request, because you can see the gap and I cannot. Open a pull request. Fix a sentence. Add the page you wished existed while you were stuck."
+      "start": 433.7493333333333,
+      "end": 451.9893333333333,
+      "text": "None of these were exotic. All of them survived because the machine that builds the distribution is the one place they cannot be seen. That is the argument for shipping an ISO in the first place, and for the audit tool that now compares any installed Aegix against what the image intended to deliver."
     },
     {
       "idx": 35,
-      "start": 461.90933333333334,
-      "end": 476.75733333333335,
-      "text": "Documentation written by the person who just struggled with something is always better than documentation written by the person who built it. I have been staring at this system for nine years. I have lost the ability to see which parts are confusing."
+      "start": 451.9893333333333,
+      "end": 453.16266666666667,
+      "text": "What I want from you"
     },
     {
       "idx": 36,
-      "start": 476.75733333333335,
-      "end": 477.61066666666665,
-      "text": "The shield"
+      "start": 453.16266666666667,
+      "end": 471.7866666666667,
+      "text": "Install it on hardware Mason and I do not own and tell us what broke. That is the single most useful contribution to this project, and it needs nothing but a spare machine and a USB stick. There is an audit tool in the repo that will do the comparison and report in one pass; send us the output."
     },
     {
       "idx": 37,
-      "start": 477.61066666666665,
-      "end": 501.26933333333335,
-      "text": "The tank analogy was fun, and it got the ruggedness right. What it missed is that the reason to run an overbuilt, unfashionable, fully-inspectable computer is not to go conquer anything. It is so that the machine you depend on every day belongs to you: encrypted by default, free of things phoning home, small enough that a curious person can read it end to end and know what it does."
+      "start": 471.7866666666667,
+      "end": 498.8586666666667,
+      "text": "The other thing I would genuinely love is help with the documentation. The site at aegixlinux.org is a git repository, and the docs are plain markdown in it. If you install Aegix and something in the guide is wrong, unclear, or missing the step that actually tripped you up, that correction is worth more than any feature request, because you can see the gap and I cannot. Open a pull request. Fix a sentence. Add the page you wished existed while you were stuck."
     },
     {
       "idx": 38,
-      "start": 501.26933333333335,
-      "end": 504.85333333333335,
-      "text": "Nine years, one rename, and an ISO. Go boot it."
+      "start": 498.8586666666667,
+      "end": 513.7066666666667,
+      "text": "Documentation written by the person who just struggled with something is always better than documentation written by the person who built it. I have been staring at this system for nine years. I have lost the ability to see which parts are confusing."
     },
     {
       "idx": 39,
-      "start": 504.85333333333335,
-      "end": 506.38933333333335,
-      "text": "aegixlinux.org"
+      "start": 513.7066666666667,
+      "end": 514.56,
+      "text": "The shield"
     },
     {
       "idx": 40,
-      "start": 506.38933333333335,
-      "end": 507.11466666666666,
+      "start": 514.56,
+      "end": 538.2186666666666,
+      "text": "The tank analogy was fun, and it got the ruggedness right. What it missed is that the reason to run an overbuilt, unfashionable, fully-inspectable computer is not to go conquer anything. It is so that the machine you depend on every day belongs to you: encrypted by default, free of things phoning home, small enough that a curious person can read it end to end and know what it does."
+    },
+    {
+      "idx": 41,
+      "start": 538.2186666666666,
+      "end": 541.8026666666667,
+      "text": "Nine years, one rename, and an ISO. Go boot it."
+    },
+    {
+      "idx": 42,
+      "start": 541.8026666666667,
+      "end": 543.3386666666667,
+      "text": "aegixlinux.org"
+    },
+    {
+      "idx": 43,
+      "start": 543.3386666666667,
+      "end": 544.064,
       "text": "Timothy"
     }
   ]
