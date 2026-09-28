@@ -4,7 +4,7 @@
     <title>Timothy D Beach</title>
     <link>https://timbeach.com</link>
     <description>Software engineer, recording artist, GNU/Linux enthusiast.</description>
-    <lastBuildDate>Sun, 09 Aug 2026 16:47:20 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Sep 2026 14:10:38 +0000</lastBuildDate>
     <language>en-us</language>
     <atom:link href="https://timbeach.com/feed.xml" rel="self" type="application/rss+xml" />
     <item>
@@ -18,6 +18,9 @@
 <p>I loved that analogy enough that in 2017 I started building my own distribution and called it Tank Linux.</p>
 <p>The name did not survive, and I am glad. A tank is a weapon. What I was actually building had nothing to do with attacking anyone; it was about not being a soft target. So the project became <strong>Aegix</strong>, after the aegis: the shield. Same overbuilt machine, same go-anywhere attitude, but the point is protection rather than aggression. That single change of framing turned out to describe the software better than the tank ever did.</p>
 <p>Nine years later, Aegix has an ISO you can download and install. It's hard to describe how unreasonably excited I am about this.</p>
+<h2>Not a solo project</h2>
+<p>Before I tell you what Aegix is, I need to correct the impression the first-person singular gives. Since 2023, Aegix has been a collaboration with <a href="https://masonborchard.com">Mason Borchard</a>, and I want to say this as plainly as I can: without Mason, Aegix would not exist. Not &quot;would be smaller,&quot; not &quot;would have shipped later.&quot; Would not exist.</p>
+<p>Mason is a core contributor to the project, and the ISO you can download today carries years of their work alongside mine. When I write &quot;I&quot; in the rest of this article, a great deal of it is really &quot;we.&quot;</p>
 <h2>What it actually is</h2>
 <p>Aegix is an Artix Linux base with a suckless graphical environment on top:</p>
 <ul>
@@ -49,7 +52,7 @@
 <p>And an rsync pattern intended to skip one README at the top of the profile was matching at every depth, quietly dropping eight README files out of every ISO ever built, including the documentation for the file manager's plugins.</p>
 <p>None of these were exotic. All of them survived because the machine that builds the distribution is the one place they cannot be seen. That is the argument for shipping an ISO in the first place, and for the audit tool that now compares any installed Aegix against what the image intended to deliver.</p>
 <h2>What I want from you</h2>
-<p>Install it on hardware I do not own and tell me what broke. That is the single most useful contribution to this project, and it needs nothing but a spare machine and a USB stick. There is an audit tool in the repo that will do the comparison and report in one pass; send me the output.</p>
+<p>Install it on hardware Mason and I do not own and tell us what broke. That is the single most useful contribution to this project, and it needs nothing but a spare machine and a USB stick. There is an audit tool in the repo that will do the comparison and report in one pass; send us the output.</p>
 <p>The other thing I would genuinely love is help with the documentation. The site at aegixlinux.org is a git repository, and the docs are plain markdown in it. If you install Aegix and something in the guide is wrong, unclear, or missing the step that actually tripped you up, that correction is worth more than any feature request, because you can see the gap and I cannot. Open a pull request. Fix a sentence. Add the page you wished existed while you were stuck.</p>
 <p>Documentation written by the person who just struggled with something is always better than documentation written by the person who built it. I have been staring at this system for nine years. I have lost the ability to see which parts are confusing.</p>
 <h2>The shield</h2>
@@ -94,16 +97,8 @@ And in the nine levels under the dome of vast heavens
 I see only you in every stage</p>
 </blockquote>
 <p>Which is what keeps the song from being an accusation. Nobody is on trial. It is nervous-system weather, reported honestly, with a vow underneath it.</p>
-<h3>HOGAR_DE_TRES: trying to build a home while both rooms are occupied</h3>
-<p>Three is a strange shape for people to be. Not unstable exactly, but never at rest. Any two points make a line; three make a plane, and a plane can tilt.</p>
-<p>The song is sung in three languages, and each one is doing a specific job. The Spanish carries the tenderness of shared daily life, the small domestic facts of it: <em>en cada rincón un suspiro compartido</em>, in every corner a shared sigh. The Japanese opens the ceiling. <em>Sora wa hiroku, hikari ga yureru, hateshinaku.</em> The sky is wide, the light shimmers, without end. Three hearts, their light overlapping, without end.</p>
-<p>And then Robert Frost walks in and tethers the whole thing to the ground:</p>
-<blockquote>
-<p>The woods are lovely, dark and deep
-But I have promises to keep
-And miles to go before I sleep</p>
-</blockquote>
-<p>That refrain is the hinge of the record. Beauty can be completely real and you still have obligations in the morning. The song is not a verdict on anyone and it is not a message to any one person. It is a record of endurance, and of the complicated peace available to you when you accept a shape you cannot control.</p>
+<h3>HOGAR_DE_TRES: the light overlapping</h3>
+<p>The song is sung in three languages, and each one is doing a specific job. The Spanish carries the tenderness of shared daily life, the small domestic facts of it: <em>en cada rincón un suspiro compartido</em>, in every corner a shared sigh. The Japanese opens the ceiling. <em>Sora wa hiroku, hikari ga yureru, hateshinaku.</em> The sky is wide, the light shimmers, without end. Three hearts, their light overlapping, without end. The English, borrowed from Robert Frost, keeps the promises: <em>the woods are lovely, dark and deep, but I have promises to keep.</em></p>
 <h3>HELLO_INNER_CRITIC: the crossing itself</h3>
 <p>This one is the title track of the idea, which is funny, because it is the newest song and it is not called TWO_ROOMS.</p>
 <p>It opens with what sounds like language breaking:</p>

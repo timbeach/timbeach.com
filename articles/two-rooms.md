@@ -46,19 +46,9 @@ The song does not resolve that. It anchors it, in a Rumi passage sung straight t
 
 Which is what keeps the song from being an accusation. Nobody is on trial. It is nervous-system weather, reported honestly, with a vow underneath it.
 
-### HOGAR_DE_TRES: trying to build a home while both rooms are occupied
+### HOGAR_DE_TRES: the light overlapping
 
-Three is a strange shape for people to be. Not unstable exactly, but never at rest. Any two points make a line; three make a plane, and a plane can tilt.
-
-The song is sung in three languages, and each one is doing a specific job. The Spanish carries the tenderness of shared daily life, the small domestic facts of it: *en cada rincón un suspiro compartido*, in every corner a shared sigh. The Japanese opens the ceiling. *Sora wa hiroku, hikari ga yureru, hateshinaku.* The sky is wide, the light shimmers, without end. Three hearts, their light overlapping, without end.
-
-And then Robert Frost walks in and tethers the whole thing to the ground:
-
-> The woods are lovely, dark and deep
-> But I have promises to keep
-> And miles to go before I sleep
-
-That refrain is the hinge of the record. Beauty can be completely real and you still have obligations in the morning. The song is not a verdict on anyone and it is not a message to any one person. It is a record of endurance, and of the complicated peace available to you when you accept a shape you cannot control.
+The song is sung in three languages, and each one is doing a specific job. The Spanish carries the tenderness of shared daily life, the small domestic facts of it: *en cada rincón un suspiro compartido*, in every corner a shared sigh. The Japanese opens the ceiling. *Sora wa hiroku, hikari ga yureru, hateshinaku.* The sky is wide, the light shimmers, without end. Three hearts, their light overlapping, without end. The English, borrowed from Robert Frost, keeps the promises: *the woods are lovely, dark and deep, but I have promises to keep.*
 
 ### HELLO_INNER_CRITIC: the crossing itself
 
