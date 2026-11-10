@@ -4,9 +4,105 @@
     <title>Timothy D Beach</title>
     <link>https://timbeach.com</link>
     <description>Software engineer, recording artist, GNU/Linux enthusiast.</description>
-    <lastBuildDate>Mon, 28 Sep 2026 14:10:38 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 10 Nov 2026 23:21:15 +0000</lastBuildDate>
     <language>en-us</language>
     <atom:link href="https://timbeach.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Installing Aegix Linux on a Dead Possum</title>
+      <link>https://timbeach.com/a/installing-aegix-linux-on-a-dead-possum/</link>
+      <guid isPermaLink="false">https://timbeach.com/#/article/installing-aegix-linux-on-a-dead-possum</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+      <description>A 2013 Chromebook Pixel that Google declared dead in 2020 turns out to be playing possum: one recovery stick, one community firmware flash, and one screw removed a decade ago bring it back as a modern Aegix Linux machine.</description>
+      <content:encoded><![CDATA[<p><img src="pix/dead-possum.jpeg" alt="Worn paperback cover: Installing Aegix Linux on a Dead Possum, a woodcut possum with a screwdriver to the circuit board on its back" /></p>
+<p>In 2013, Google built a laptop that made no sense. Chromebooks were the $249 machines you bought for a kid or a kiosk, little plastic things that ran a browser and nothing else. Then Google announced the Chromebook Pixel: aluminum body, a touchscreen sharper than anything Apple was shipping, a glowing lightbar on the lid for no reason except joy, and a price of $1,299. The whole internet said the same thing: who is this for?</p>
+<p>Me. It was for me. Around 2014 I found one on eBay for $600 and could not click Buy It Now fast enough. That screen was the whole argument: 2560 by 1700 pixels packed into 12.85 inches, 239 pixels per inch, at a time when most laptops were shipping grainy 1366 by 768 panels. You could not find a screen like that on a laptop at any price, and here it was on a weird one nobody wanted.</p>
+<p>There was one catch, and it was a big one. The Pixel was built to run ChromeOS and only ChromeOS, and Google put an expiration date on that arrangement. Updates for this machine ended in 2020. The hardware was built like a bank vault and the software had a &quot;best by&quot; sticker. After that date it would still power on, still glow, still have the best screen in the room, and be useless for the modern web.</p>
+<p>So, like many of these machines, mine went on to a second life running Linux, and lived it quietly for years. Until one night, an update went sideways, and the possum rolled over and played dead.</p>
+<h2>An old joke about a badger</h2>
+<p>In April 2004, the speculative fiction magazine Strange Horizons published a piece by Lucy A. Snyder called &quot;Installing Linux on a Dead Badger: User's Notes.&quot; It was written deadpan, in the exact voice of a geek how-to guide, except the hardware was roadkill. It made the rounds on Slashdot the next day and became a whole genre: fake O'Reilly book covers about installing Linux on anything sufficiently cursed. I loved that meme with my whole heart.</p>
+<p>Here's the thing about the joke that makes it immortal: it is barely a joke. Linux people really are like this. Show us any object with a processor in it, no matter how dead, hostile, or weird, and somewhere a volunteer is already writing the installation notes.</p>
+<p>Which brings me back to my Pixel. A badger that is dead is dead. But a possum that looks dead is running a very convincing program called thanatosis: eyes glazed, body limp, faint smell of decay, all of it theater, all of it reversible. As I learned over one long evening, my Pixel was not a dead badger. It was a possum.</p>
+<h2>The scary screen</h2>
+<p>A normal computer, when you turn it on, goes looking for an operating system and runs whatever it finds. The Pixel does not trust you like that. Google designed it to verify every piece of software in the boot chain, and if anything looks nonstandard, it stops at a big warning: &quot;OS verification is OFF.&quot; Below that, in smaller type, it offers to helpfully &quot;restore&quot; your computer. Helpfully, here, means erase.</p>
+<p>Living with Linux on this machine always meant living with that screen. Every boot, you press a secret key combination within a window of about one second, or nothing happens. Press the wrong key, the one the screen actually suggests, and it wipes your disk. It is a doorman who only lets you in if you ignore everything he says.</p>
+<p>After the failed update, even the secret knock stopped working. Power on: warning screen. Press the magic keys: nothing. Wait: nothing. Remove the USB stick: black screen, one thin white line at the top, like a flatline on a heart monitor. By every outward sign, dead.</p>
+<p>Eyes glazed. Body limp. Faint smell of decay.</p>
+<h2>Poking the possum</h2>
+<p>The revival ran in stages, and the first one was humbling: to move forward, I had to go backward. Google still hosts the final recovery image for this machine, a complete copy of ChromeOS as it shipped in late 2018. Write it to a USB stick, hold down the recovery keys, and the Pixel reinstalls its original factory brain. Twenty minutes later I was staring at a ChromeOS welcome screen that had not been touched since before the pandemic, like opening a time capsule and finding the air still inside.</p>
+<p>For about ninety seconds I wondered whether to just keep it. Could this still be a Chromebook? Then I remembered: no security updates since 2020, a browser frozen in amber, and the modern web slowly closing its doors to it, one certificate at a time. A museum piece. Lovely, and a dead end.</p>
+<p>The real fix was deeper. All of the Pixel's suspicion, the warning screen, the verification, the booby-trapped keys, lives in its firmware, the tiny program that wakes the machine up before any operating system exists. And here is where the story turns from a repair into something better: a man who goes by MrChromebox has spent years building and maintaining free replacement firmware for old Chromebooks. Not a company. A person, with a website and a shell script, keeping hundreds of models of abandoned hardware alive because somebody should.</p>
+<p>His firmware does not patch Google's rules. It removes them, and the machine wakes up like any other laptop: no warning screen, no secret knock, no doorman. Boot whatever you want.</p>
+<h2>The screw</h2>
+<p>One obstacle stood between me and that firmware, and I need you to appreciate it, because it is my favorite detail in this whole saga.</p>
+<p>Google, a company that secures its machines with cryptographic verification chains, protected the Pixel's firmware with a screw. A physical screw, on the circuit board, between the USB port and the battery. While it is installed, the firmware chip is electrically locked and no software on earth can rewrite it. Remove it, and the lock is open. The most sophisticated laptop of 2013, and the last line of defense is a Phillips head.</p>
+<p>I flipped the laptop over to go get it, and this is where past me reached across a decade to lend a hand: the screw was already gone. I had taken it out years ago, for reasons neither of us remembers, and the machine had been sitting there unlocked the entire time, waiting.</p>
+<p>So: one script in a terminal, one firmware backup to a spare USB stick, two minutes of watching a progress bar while holding very still, and the Pixel rebooted as a free computer for the first time in its life.</p>
+<h2>The possum wakes up</h2>
+<p><a href="https://aegixlinux.org">Aegix Linux</a> is the distribution I build: a lean, fast system in the suckless tradition, the kind where the whole interface gets out of the way and the machine feels like it did the day it was new. The installer ran clean, detected the new firmware, and twenty minutes later the Pixel booted straight to a login prompt. No warning screen. No ritual. Press power, get computer.</p>
+<p>Then I logged in and laughed out loud, because that gorgeous 239-pixels-per-inch screen was rendering text small enough to read with a jeweler's loupe. Linux assumed it was a normal screen. It is not a normal screen. It has never been a normal screen.</p>
+<p>That evening the fix was a few config files. But the better fix landed the next day, upstream: Aegix now ships a small tool that reads the screen's physical dimensions, does the arithmetic, and scales everything automatically at login. Every future Aegix install on packed-pixel hardware gets this for free, and it exists because one stubborn laptop refused to be ordinary. Good hardware does that: it does not just get repaired, it improves the thing that repaired it.</p>
+<h2>Twelve years old and the best screen in the house</h2>
+<p>So here it sits: a laptop from 2013 that cost $1,299 new, that I bought used for $600, that Google declared finished in 2020, running a current operating system with current security patches, on a screen that still embarrasses machines sold last month. Total cost of the resurrection: zero dollars, one evening, and a screw I had already lost.</p>
+<p>Lucy Snyder's badger needed necromancy. Mine needed less, because the Pixel was never actually dead. Underneath the warning screens and the expiration date, the hardware was fine the entire time, lying very still, waiting for someone to notice the difference between a corpse and a performance.</p>
+<p>That is the real ending of the old joke, and I mean it completely. The industry calls these machines dead because the software stopped. The machines themselves did not get the memo. There are millions of possums out there on shelves and in closets, eyes glazed, bodies limp, playing dead so convincingly that even their owners believe it.</p>
+<p>Go poke yours.</p>
+<p>Timothy</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Airport WiFi on Aegix Just Got Easier</title>
+      <link>https://timbeach.com/a/airport-wifi-on-aegix-just-got-easier/</link>
+      <guid isPermaLink="false">https://timbeach.com/#/article/airport-wifi-on-aegix-just-got-easier</guid>
+      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
+      <description>Why airport WiFi connects but every tab times out: portals hijack plain HTTP and modern browsers never send any, so wifimenu on Aegix now probes like a phone does, digs the login URL out of the portal's answer (even the Aruba page that hides it in a JavaScript variable), and opens it for you.</description>
+      <content:encoded><![CDATA[<p>Your phone handles airport WiFi without being asked. You join &quot;CLT Free WiFi,&quot; a little sheet slides up, you tap Accept, and you're on. A Linux laptop joins the same network, reports a perfectly good connection, and then every tab you open spins and dies. There's no sheet, no link, no hint of what the network wants from you. The password-less network is somehow the one you can't get onto.</p>
+<p>I sat at Charlotte Douglas with exactly that problem on October 21st, tethered to my phone so I could keep working, and decided the laptop should learn the trick the phone knows. This is how captive portals actually work, why a modern browser is the worst possible tool for finding one, and what it took to make <a href="https://github.com/AegixLinux/aegixlinux/blob/development/iso-profile/live-overlay/etc/skel/.local/bin/wifimenu">wifimenu</a>, the little dmenu WiFi picker on Aegix Linux, open the login page by itself.</p>
+<h2>What a captive portal actually does</h2>
+<p>The network has no idea who you are, and it doesn't care until you try to leave. Joining is free: the access point hands you an address, a gateway, and a DNS server, and NetworkManager reports &quot;connected&quot; in complete honesty. Then the gateway does one rude thing. Every connection you open to port 80, plain unencrypted HTTP, gets answered not by the site you asked for but by the portal's own web server, pretending to be whoever you called.</p>
+<pre><code>you                       gateway                  the internet
+ |-- GET http://x.com ---&gt;|                            |
+ |&lt;-- &quot;Please wait...&quot; ---|   (never forwarded)        |
+ |    200 OK, from the    |                            |
+ |    portal, not x.com   |                            |
+</code></pre>
+<p>That's the whole mechanism. The portal is a man in the middle that runs the network, so it doesn't need to hack anything. It just answers for everyone.</p>
+<h2>Why your browser never sees it</h2>
+<p>Here's the part that surprises people. The portal can only impersonate sites over plain HTTP, because over HTTPS it would have to present a certificate for x.com, and it can't. A connection to port 443 either gets refused or gets a certificate the browser rightly rejects.</p>
+<p>Now think about what a 2026 browser does when you type an address. Brave, Chrome, and Firefox all try HTTPS first, before the first packet leaves. So the request the portal was waiting to intercept never happens. The browser knocks on a door the portal can't answer, waits, and shows you a timeout. The better your browser's security defaults, the more thoroughly it hides the one page you need.</p>
+<p>Your phone gets around this by never trusting the browser with the job. The moment it joins a network it fires its own plain-HTTP request at a known address and compares the answer to what that address is supposed to say. Android asks <code>connectivitycheck.gstatic.com/generate_204</code> and expects an empty 204. iOS asks <code>captive.apple.com</code> and expects a page that says &quot;Success.&quot; If anything else comes back, the phone knows a portal is in the way and shows you whatever it got.</p>
+<h2>Teaching the laptop the same trick</h2>
+<p>NetworkManager actually does this check too. On Arch and Artix it asks <code>ping.archlinux.org/nm-check.txt</code> and expects the text &quot;NetworkManager is online.&quot; When the answer is wrong it flips its connectivity state to <code>portal</code>, and then nothing on a minimal desktop does anything with that fact. The verdict sits there, correct and ignored.</p>
+<p>So wifimenu now runs its own probe the moment a connection comes up. It asks that Arch endpoint, then Mozilla's <code>detectportal.firefox.com/success.txt</code> as a fallback, then Google's, over plain HTTP with curl, which doesn't upgrade anything. A 204 or the expected one-line body means you're online. Anything else that answers is the portal, and the answer is where the login URL hides.</p>
+<p>The easy portals send a redirect, and curl hands you the <code>Location</code> header. Then there are the Aruba ones.</p>
+<h2>The page that said &quot;Please wait&quot;</h2>
+<p>I couldn't capture the Charlotte portal's answer while sitting on it, because the moment I'm on that network I can't talk to anything. So I did the capture on the phone's hotspot, wrote a script, switched networks, ran it, and switched back. Later I found a better trick: the portal remembers you by MAC address, so telling NetworkManager to reconnect with a random one makes the airport treat the laptop as a brand new device. You get a fresh portal on demand, without leaving your seat.</p>
+<p>Here's what CLT sends back for every plain-HTTP request, whatever you asked for:</p>
+<pre><code>HTTP/1.1 200 OK
+Content-type: text/html; charset=utf-8
+
+&lt;title&gt;REDIR&lt;/title&gt;
+&lt;body onLoad='redirTimer()'&gt;Please wait...
+&lt;SCRIPT LANGUAGE='JavaScript'&gt;
+redirTime = '500';
+redirURL = 'http://198.18.2.1:80/reg.php?ah_goal=index.html&amp;ah_login=true&amp;url=E2B8F3...';
+function redirTimer() {
+       self.setTimeout('self.location.href = redirURL;',redirTime);
+}
+&lt;/script&gt;
+</code></pre>
+<p>No redirect. No meta refresh. No link. A 200 with the login URL parked in a JavaScript variable and a half-second timer that moves you there. My first version of the extractor looked for a <code>Location</code> header, a meta refresh, a <code>location.href = 'http...'</code> literal, or an <code>href</code>, and this page has none of those. It fell back to opening the probe URL in the browser and hoping the portal would hijack that, which, to be fair, worked twice and failed once.</p>
+<p>The fix is embarrassingly small: as a last resort, take the first quoted absolute URL anywhere in the page. On the Aruba page that's <code>redirURL</code>, and it points at <code>198.18.2.1</code>, an address out of the benchmarking range that no real site uses, which happens to be the one kind of address no browser will try to upgrade to HTTPS. The portal, by accident, hands you the one URL your browser will load exactly as written.</p>
+<p>That real page now lives in the test suite, next to a fake portal that serves every variant I could think of: redirects, meta refreshes, JavaScript assignments, a 511 Network Authentication Required, a server that hangs. Fourteen cases, all runnable on a hotspot at a gate.</p>
+<h2>What it feels like now</h2>
+<p>Pick a network in wifimenu. If the portal is there, a notification names the login URL, the URL is already on your clipboard, and Brave opens straight to the page with the Accept button. Click it, and a second notification tells you the portal let you through, because the script keeps probing in the background until the answer flips to online.</p>
+<p>Networks you didn't join through wifimenu get the same treatment. <code>nmcli monitor</code> prints a line every time NetworkManager's connectivity verdict changes, so a tiny watcher started from xprofile reads that stream for the life of the session and runs the portal flow on every <code>Connectivity is now 'portal'</code>. Hotels that re-prompt every twenty-four hours, networks that auto-reconnect while you were getting coffee, the one you joined in nmtui out of habit: NetworkManager notices, the watcher opens the page. A stamp of the last URL keeps the watcher and the connect path from opening two tabs when they both spot the same portal within seconds of each other.</p>
+<p>And the status bar shows a 🔐 while NetworkManager says a portal is in the way. Click it and you get the login page instead of nmtui.</p>
+<h2>What it is not</h2>
+<p>It's a bash script. It leans entirely on curl, nmcli, and dmenu, all of which an Aegix install already has, and it adds nothing to the system that wasn't there. It doesn't fill in the form for you, and it doesn't pretend the portal's terms are anything other than the portal's terms. It does the one thing the phone does and the laptop didn't: it asks a question over plain HTTP and takes the answer seriously.</p>
+<p>The whole episode is a reminder of how much of a good desktop is other people's unglamorous plumbing. NetworkManager was telling the truth the entire time. &quot;Connected&quot; was true, &quot;portal&quot; was true, and the login URL was sitting in a 200 response any curl could fetch. The only thing missing was something willing to read it.</p>
+<p>Timothy</p>
+]]></content:encoded>
+    </item>
     <item>
       <title>Aegix Linux</title>
       <link>https://timbeach.com/a/aegix-linux/</link>
