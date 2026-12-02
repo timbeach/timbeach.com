@@ -4,9 +4,66 @@
     <title>Timothy D Beach</title>
     <link>https://timbeach.com</link>
     <description>Software engineer, recording artist, GNU/Linux enthusiast.</description>
-    <lastBuildDate>Tue, 10 Nov 2026 23:21:15 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 18:48:21 +0000</lastBuildDate>
     <language>en-us</language>
     <atom:link href="https://timbeach.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>No Two Alike, and I Can Prove It</title>
+      <link>https://timbeach.com/a/no-two-alike-and-i-can-prove-it/</link>
+      <guid isPermaLink="false">https://timbeach.com/#/article/no-two-alike-and-i-can-prove-it</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Christmas ornaments whose geometry is decided by sixteen bytes of hardware entropy each: provably unique snowflakes with recorded seeds, curated parameter fences that make every random draw printable, and the code review that saved their hanging loops.</description>
+      <content:encoded><![CDATA[<p>Everyone knows no two snowflakes are alike. It is the kind of fact you accept without asking how anyone checked. Nobody checked. Nobody could have. The snowflakes going on my tree this year are different: each one really is unique, and I can prove it, because I have the sixteen bytes of hardware entropy that made each one written down in a file.</p>
+<p>They are 3D printed, about 75 millimeters across, translucent PETG that catches tree lights like stained glass. And the shape of every single one was decided by a TrueRNG v3, the same little USB stick that spends its day job feeding Ionosphere, the consciousness experiment Dani, Mason and I took to the Tucson consciousness conference this fall. Ionosphere asks whether minds can nudge randomness. The ornaments ask something easier: whether randomness can decorate a tree. In December, the entropy moonlights.</p>
+<p><img src="pix/snowflake-contact-sheet.png" alt="Twelve TrueRNG-seeded snowflakes" /></p>
+<h2>Why real snowflakes are unique</h2>
+<p>A natural snowflake grows as it falls. Its six arms branch in lockstep because they share one crystal lattice, but the pattern of the branching is set by the exact temperature and humidity the flake passes through on the way down. Two flakes never ride the same column of air, so two flakes never grow the same arms. The uniqueness is not magic. It is a tiny structure faithfully recording a chaotic path.</p>
+<p>That is a beautiful mechanism, and it suggested a recipe. Give every printed snowflake its own path through randomness, and record the path.</p>
+<h2>Sixteen bytes per flake</h2>
+<p>The generator is one parametric OpenSCAD file and one Python script. The script reads sixteen raw bytes from the TrueRNG at <code>/dev/ttyACM0</code> for each flake and maps them onto the model's knobs:</p>
+<pre><code>byte  0      arm length        33 to 37.5 mm
+byte  1      arm width         2.6 to 4.0 mm
+byte  2      arm taper         0.4 to 0.75
+byte  3      branches per arm  2 to 4
+bytes 4-7    branch positions  0.22 to 0.73 of the arm
+byte  8      branch angle      38 to 66 degrees
+bytes 9-12   branch lengths    0.2 to 0.5 of the arm
+byte  13     branch width      1.6 to 2.6 mm
+byte  14     hub style + size  hexagon, ring, or star
+byte  15     tip style         plain, diamond, or hexagon
+</code></pre>
+<p>A byte is a number from 0 to 255, so each knob gets its value by sliding that number into the allowed range. All zeros gives the smallest, sparsest flake the ranges allow. All 255s gives the biggest, busiest one. The TrueRNG lands everywhere in between, six-fold symmetric every time, because the model mirrors and rotates one half-arm the way a real crystal's lattice does. For the curious: inside the stick, that randomness is avalanche noise in a reverse-biased semiconductor junction, sampled, whitened, and streamed out at about 400 kilobits per second. Each ornament uses sixteen bytes of it. The stick makes enough entropy for three thousand snowflakes a second. I printed twelve.</p>
+<p>Here is the first flake of this year's batch, as its sidecar file records it:</p>
+<pre><code>flake_01.json
+seed: 1c4985d03ee2772c82ef7b97c5f4b035
+arm 33.49 mm, 3 branches at 52 degrees,
+star hub, hexagon tips
+</code></pre>
+<p>Sixteen bytes is 2^128 possible seeds. That is the same keyspace as AES-128, pointed at Christmas decorations. If you generated a billion flakes a second until the sun burns out, you would not expect a repeat. And yes, Dani, there is a modulo bias in the three style bytes: 256 does not divide by 3, so hexagon hubs come up one part in eighty-five more often than stars. The tree will survive.</p>
+<h2>The part where randomness has to behave</h2>
+<p>Here is the part that surprises people: the hard work was not wiring up the randomness. It was fencing it.</p>
+<p>A 3D printer does not care that your geometry is conceptually lovely. A branch that floats free of its arm prints as a loose chip of plastic. A strut thinner than two nozzle widths prints as spaghetti. Pure randomness will find every one of those failure modes, because pure randomness finds everything.</p>
+<p>So the entropy never draws the flake. It only turns knobs, and every knob has a fenced range chosen so that the whole range prints. Branches are not placed freely; their roots sit on the arm's spine, so they cannot detach. No structural member can be thinner than 1.6 millimeters, two perimeters of a 0.4 millimeter nozzle, because the minimums are floors in the code, not hopes. The whole flake is a single connected 2D shape extruded 2.4 millimeters tall: no overhangs, no supports, nothing for gravity to argue with.</p>
+<p>The test suite makes the fences load-bearing. A seed of all zeros and a seed of all 255s both have to map exactly to the range endpoints and both have to render a valid solid. If a random draw could ever produce an unprintable flake, that is a bug in the ranges, not bad luck.</p>
+<pre><code>TrueRNG v3 ──&gt; 16 bytes ──&gt; parameter map ──&gt; OpenSCAD ──&gt; STL ──&gt; slicer ──&gt; printer
+                   │
+                   └──&gt; flake_NN.json  (the seed, kept forever)
+</code></pre>
+<h2>The bug that nearly ruined Christmas</h2>
+<p>I will be honest about how close this came to being a story about twelve beautiful ornaments that could not hang.</p>
+<p>The first generated batch looked great in preview. Then a code review caught what I had missed: on two thirds of possible draws, the decorative tip ornament on the top arm grew straight into the hanging loop, shrinking its 4 millimeter hole to a sliver no hook would fit through. Seven of my approved twelve were hole-less. A second finding was worse in a quieter way: my claimed 7 millimeters of clearance between the highest branch and the loop was actually 0.7 millimeters at the worst corner of the ranges, an order of magnitude of wrong, the kind of margin PETG happily smears shut.</p>
+<p>Both fixes were small: the top arm now carries only the loop, and the branch ceiling moved from 0.78 to 0.73 of the arm. The satisfying part is what happened next. Because every flake's seed was on file, I regenerated all twelve from their recorded entropy, byte for byte, and got the same snowflakes back with open loops. The provenance system paid for itself before the first gram of plastic melted. Real snowflakes melt. Mine have backups and a bug tracker.</p>
+<h2>From entropy to the tree</h2>
+<p>The batch run is one command:</p>
+<pre><code>python3 seed_flakes.py --count 12 --source /dev/ttyACM0 --out flakes --png
+</code></pre>
+<p>Twelve flakes, twelve seeds, twelve STLs, and a contact sheet to pick from. Sliced for the FLSun V400 delta in translucent PETG, nozzle at 255 C, bed at 80 C, they fit on two plates: eight flakes in 1 hour 36 minutes, four more in 46 minutes, 41 grams of filament all told. About ten cents of plastic per ornament, hanging from a standard hook through a loop that is, I can now say with test coverage, open.</p>
+<p>When the previews came back, the first three flakes were busier than I would have drawn by hand, dense little thickets of branches. My finger hovered over the ranges, ready to tame them. I left them alone. Nature does not curate its snowstorms, and the dense ones turn out to be the ones people pick up first.</p>
+<h2>The flip side of the cliche</h2>
+<p>&quot;No two snowflakes are alike&quot; was always a statement about process, not about snow. Uniqueness falls out of any system where a sensitive structure records an unrepeatable path: air currents for ice crystals, junction noise for ornaments. The same stick will go back to its day job in January, streaming entropy for Ionosphere while we argue about what the statistics mean. But for now my tree is a small cryptographic argument, twelve pieces of frozen entropy on wire hooks, each one the only one of its kind in the universe, each one with a birth certificate sixteen bytes long.</p>
+<p>Timothy</p>
+]]></content:encoded>
+    </item>
     <item>
       <title>Installing Aegix Linux on a Dead Possum</title>
       <link>https://timbeach.com/a/installing-aegix-linux-on-a-dead-possum/</link>

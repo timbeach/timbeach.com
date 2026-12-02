@@ -709,5 +709,24 @@
     "timings": "audio/installing-aegix-linux-on-a-dead-possum.timings.json",
     "voice": "af_heart",
     "duration": 512.725
+  },
+  "no-two-alike-and-i-can-prove-it.md": {
+    "title": "No Two Alike, and I Can Prove It",
+    "date": "2026-12-02",
+    "tags": [
+      "3d-printing",
+      "randomness",
+      "trng",
+      "openscad",
+      "christmas",
+      "ionosphere"
+    ],
+    "emoji": "\u2744\ufe0f",
+    "summary": "Christmas ornaments whose geometry is decided by sixteen bytes of hardware entropy each: provably unique snowflakes with recorded seeds, curated parameter fences that make every random draw printable, and the code review that saved their hanging loops.",
+    "hero": "pix/snowflake-og.png",
+    "audio": "audio/no-two-alike-and-i-can-prove-it.ogg",
+    "timings": "audio/no-two-alike-and-i-can-prove-it.timings.json",
+    "voice": "af_heart",
+    "duration": 410.453
   }
 }
