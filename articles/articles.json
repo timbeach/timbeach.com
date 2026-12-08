@@ -728,5 +728,20 @@
     "timings": "audio/no-two-alike-and-i-can-prove-it.timings.json",
     "voice": "af_heart",
     "duration": 410.453
+  },
+  "merry-holidays.md": {
+    "title": "Merry Holidays",
+    "date": "2026-12-07",
+    "tags": [
+      "holidays",
+      "ornaments"
+    ],
+    "emoji": "\ud83c\udf84",
+    "summary": "A small landing page for the QR codes tucked in with this year's quantum-seeded snowflake ornaments.",
+    "unlisted": true,
+    "audio": "audio/merry-holidays.ogg",
+    "timings": "audio/merry-holidays.timings.json",
+    "voice": "af_heart",
+    "duration": 33.749
   }
 }

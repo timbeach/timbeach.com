@@ -1,0 +1,30 @@
+{
+  "voice": "af_heart",
+  "duration": 33.749,
+  "paragraphs": [
+    {
+      "idx": 0,
+      "start": 0.0,
+      "end": 3.050666666666667,
+      "text": "You found it: the little secret tucked in with your snowflake."
+    },
+    {
+      "idx": 1,
+      "start": 3.050666666666667,
+      "end": 28.650666666666666,
+      "text": "Merry holidays from Timothy and Mason. The ornament in your hands is one of a kind in the strictest sense anyone can promise: its shape was decided by sixteen bytes of genuine quantum randomness, measured from fluctuations of empty space in a laboratory at the Australian National University, and its seed is engraved on the back. No other ornament in the universe shares it. The whole story, for the curious, lives at No Two Alike, and I Can Prove It."
+    },
+    {
+      "idx": 2,
+      "start": 28.650666666666666,
+      "end": 32.91733333333333,
+      "text": "Keep this page bookmarked. In the new year, it will have something new to tell you."
+    },
+    {
+      "idx": 3,
+      "start": 32.91733333333333,
+      "end": 33.74933333333333,
+      "text": "Timothy"
+    }
+  ]
+}
