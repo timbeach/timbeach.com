@@ -742,6 +742,7 @@
     "audio": "audio/merry-holidays.ogg",
     "timings": "audio/merry-holidays.timings.json",
     "voice": "af_heart",
-    "duration": 43.989
+    "duration": 43.989,
+    "hero": "pix/save-the-date-proposal.jpg"
   }
 }
