@@ -345,7 +345,7 @@ _PAGE = """\
     &middot; <a href="mailto:beachtimothyd@gmail.com">Email</a>
   </footer>
 </div>
-<script type="module" src="/js/static-article.js"></script>
+<script type="module" src="/js/static-article.js{script_ver}"></script>
 </body>
 </html>
 """
@@ -360,6 +360,14 @@ def build_share_pages(project_root: Path, site_url: str = SITE_URL_DEFAULT) -> i
     # Same local-calendar gate as build_feed: pages regenerate on every deploy
     # (including the nightly anacron one), so noindex lifts on the go-live date.
     today = datetime.now().strftime("%Y-%m-%d")
+
+    # Content fingerprint for the enhancement script, so browsers holding a
+    # cached copy fetch the new one whenever it changes.
+    script = project_root / "js" / "static-article.js"
+    script_ver = (
+        "?v=" + hashlib.sha1(script.read_bytes()).hexdigest()[:10]
+        if script.exists() else ""
+    )
 
     count = 0
     for filename, meta in data.items():
@@ -421,18 +429,29 @@ def build_share_pages(project_root: Path, site_url: str = SITE_URL_DEFAULT) -> i
 
         # Real read-aloud button: js/static-article.js mounts the same TTS bar
         # the SPA uses. Paths root-absolute — the page lives two levels deep.
-        actions = ""
+        buttons = ""
         if meta.get("audio") and meta.get("timings"):
             audio_url = "/" + _normalize_ref(meta["audio"])
             timings_url = "/" + _normalize_ref(meta["timings"])
             duration = meta.get("duration", "")
-            actions = (
-                '        <div class="article-actions">\n'
+            buttons += (
                 '          <button type="button" class="read-aloud" data-act="read-aloud"'
                 f' data-audio="{audio_url}" data-timings="{timings_url}"'
                 f' data-duration="{duration}">▶ Listen to this article</button>\n'
-                '        </div>\n'
             )
+        # Same copy-share-link button as the SPA reader (js/article.js);
+        # js/static-article.js copies data-url, this page's own URL.
+        share_url_esc = html.escape(f"{site_url}/a/{slug}/", quote=True)
+        buttons += (
+            '          <button type="button" class="share-link" data-act="share"'
+            f' data-url="{share_url_esc}"'
+            ' title="Copy a link with a rich social preview">⧉ Copy share link</button>\n'
+        )
+        actions = (
+            '        <div class="article-actions">\n'
+            + buttons
+            + '        </div>\n'
+        )
 
         page = _PAGE.format(
             title_esc=html.escape(title, quote=True),
@@ -449,6 +468,7 @@ def build_share_pages(project_root: Path, site_url: str = SITE_URL_DEFAULT) -> i
             actions=actions,
             body_html=body_html,
             year=datetime.now().year,
+            script_ver=script_ver,
         )
         (out_dir / "index.html").write_text(page, encoding="utf-8")
         count += 1

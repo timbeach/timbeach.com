@@ -1,5 +1,5 @@
 // js/static-article.js — progressive enhancements for the static /a/<slug>/
-// pages: image lightbox + read-aloud bar. Mirrors the SPA behaviors wired in
+// pages: image lightbox, read-aloud bar and copy-share-link. Mirrors the SPA behaviors wired in
 // js/article.js, but reads article metadata from data attributes baked in at
 // build time by tools/build_share_pages.py instead of articles.json.
 //
@@ -50,5 +50,39 @@ function initLightbox() {
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
 }
 
+// Copy-share-link: same behavior as the SPA reader's button in js/article.js.
+function initShare() {
+  const btn = document.querySelector('[data-act="share"]');
+  if (!btn) return;
+  const label = btn.textContent;
+  const flash = (text) => {
+    btn.textContent = text;
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = label;
+      btn.classList.remove('copied');
+    }, 1600);
+  };
+  btn.addEventListener('click', async () => {
+    const url = btn.dataset.url;
+    try {
+      await navigator.clipboard.writeText(url);
+      flash('✓ Copied!');
+    } catch {
+      // Clipboard API unavailable (non-secure context / old browser).
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); flash('✓ Copied!'); }
+      catch { window.prompt('Copy this link:', url); }
+      ta.remove();
+    }
+  });
+}
+
 initReadAloud();
 initLightbox();
+initShare();

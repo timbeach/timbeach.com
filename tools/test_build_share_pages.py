@@ -90,14 +90,37 @@ def test_audio_article_gets_listen_button_with_root_absolute_paths(first_page):
 def test_no_listen_button_without_audio(tmp_path):
     build_share_pages(_project_fixture(tmp_path))
     page = (tmp_path / "a" / "hidden-article" / "index.html").read_text()
-    assert "article-actions" not in page
+    assert 'data-act="read-aloud"' not in page
+
+
+@pytest.mark.parametrize("slug", ["first-article", "hidden-article"])
+def test_every_page_gets_copy_share_link_with_its_own_url(tmp_path, slug):
+    # Same button the SPA reader shows; it copies the page's own crawlable
+    # URL, with or without audio, listed or unlisted.
+    build_share_pages(_project_fixture(tmp_path))
+    page = (tmp_path / "a" / slug / "index.html").read_text()
+    assert 'data-act="share"' in page
+    assert f'data-url="https://timbeach.com/a/{slug}/"' in page
 
 
 def test_page_wires_static_enhancements(first_page):
     # Lightbox markup + the enhancement module (lightbox for every page,
     # read-aloud only when the button exists).
     assert 'data-act="img-lightbox"' in first_page
-    assert '<script type="module" src="/js/static-article.js"></script>' in first_page
+    assert '<script type="module" src="/js/static-article.js' in first_page
+
+
+def test_script_url_carries_content_fingerprint(tmp_path):
+    # Visitors' browsers cache the script; a content hash in its URL makes
+    # any change to it fetch fresh instead of running a stale copy.
+    import hashlib
+    root = _project_fixture(tmp_path)
+    (root / "js").mkdir()
+    (root / "js" / "static-article.js").write_text("console.log(1);\n")
+    build_share_pages(root)
+    page = (root / "a" / "first-article" / "index.html").read_text()
+    v = hashlib.sha1(b"console.log(1);\n").hexdigest()[:10]
+    assert f'<script type="module" src="/js/static-article.js?v={v}"></script>' in page
 
 
 def test_published_listed_article_is_indexable(first_page):
