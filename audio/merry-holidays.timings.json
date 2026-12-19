@@ -1,6 +1,6 @@
 {
   "voice": "af_heart",
-  "duration": 43.989,
+  "duration": 47.253,
   "paragraphs": [
     {
       "idx": 0,
@@ -11,37 +11,43 @@
     {
       "idx": 1,
       "start": 6.4,
-      "end": 12.970666666666666,
-      "text": "When: Saturday, April 29, 2028. That's seven years to the day after we first met."
+      "end": 9.450666666666667,
+      "text": "Who: the future Mrs. and Mr. Mason Borchard"
     },
     {
       "idx": 2,
-      "start": 12.970666666666666,
-      "end": 14.485333333333333,
-      "text": "Where: North Davis Heights"
+      "start": 9.450666666666667,
+      "end": 16.021333333333335,
+      "text": "When: Saturday, April 29, 2028. That's seven years to the day after we first met."
     },
     {
       "idx": 3,
-      "start": 14.485333333333333,
-      "end": 16.448,
-      "text": "It's early, but please save the date."
+      "start": 16.021333333333335,
+      "end": 17.749333333333333,
+      "text": "Where: North Davis Heights, CA"
     },
     {
       "idx": 4,
-      "start": 16.448,
-      "end": 17.536,
-      "text": "Merry holidays"
+      "start": 17.749333333333333,
+      "end": 19.712,
+      "text": "It's early, but please save the date."
     },
     {
       "idx": 5,
-      "start": 17.536,
-      "end": 42.77333333333333,
-      "text": "Merry holidays from both of us! The ornament in your hands is one of a kind in the strictest sense anyone can promise: its shape was decided by sixteen bytes of genuine quantum randomness, measured from fluctuations of empty space in a laboratory at the Australian National University, and its seed is engraved on the back. No other ornament in the universe shares it. The whole story, for the curious, lives at No Two Alike, and I Can Prove It."
+      "start": 19.712,
+      "end": 20.8,
+      "text": "Merry holidays"
     },
     {
       "idx": 6,
-      "start": 42.77333333333333,
-      "end": 43.989333333333335,
+      "start": 20.8,
+      "end": 46.037333333333336,
+      "text": "Merry holidays from both of us! The ornament in your hands is one of a kind in the strictest sense anyone can promise: its shape was decided by sixteen bytes of genuine quantum randomness, measured from fluctuations of empty space in a laboratory at the Australian National University, and its seed is engraved on the back. No other ornament in the universe shares it. The whole story, for the curious, lives at No Two Alike, and I Can Prove It."
+    },
+    {
+      "idx": 7,
+      "start": 46.037333333333336,
+      "end": 47.25333333333333,
       "text": "Timothy & Mason"
     }
   ]

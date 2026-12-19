@@ -2,9 +2,11 @@
 
 You found the secret tucked in with your snowflake, so you get to hear it first: Mason and Timothy are getting married.
 
+**Who:** the future Mrs. and Mr. Mason Borchard
+
 **When:** Saturday, April 29, 2028. That's seven years to the day after we first met.
 
-**Where:** North Davis Heights
+**Where:** North Davis Heights, CA
 
 It's early, but please save the date.
 
