@@ -730,18 +730,18 @@
     "duration": 410.453
   },
   "merry-holidays.md": {
-    "title": "Merry Holidays",
+    "title": "We're getting married!",
     "date": "2026-12-07",
     "tags": [
       "holidays",
       "ornaments"
     ],
-    "emoji": "\ud83c\udf84",
-    "summary": "A small landing page for the QR codes tucked in with this year's quantum-seeded snowflake ornaments.",
+    "emoji": "\ud83d\udc8d",
+    "summary": "Mason and Timothy are getting married on Saturday, April 29, 2028, in North Davis Heights. Save the date.",
     "unlisted": true,
     "audio": "audio/merry-holidays.ogg",
     "timings": "audio/merry-holidays.timings.json",
     "voice": "af_heart",
-    "duration": 33.749
+    "duration": 43.989
   }
 }
